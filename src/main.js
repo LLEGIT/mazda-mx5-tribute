@@ -3,6 +3,27 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 
+// Loading progress tracking
+export const loadingProgress = {
+  total: 0,
+  loaded: 0,
+  checkComplete: () => {
+    if (
+      loadingProgress.loaded === loadingProgress.total &&
+      loadingProgress.total > 0
+    ) {
+      const loadingDiv = document.getElementById("loading");
+      if (loadingDiv) {
+        loadingDiv.style.opacity = "0";
+        loadingDiv.style.transition = "opacity 0.5s";
+        setTimeout(() => {
+          loadingDiv.style.display = "none";
+        }, 500);
+      }
+    }
+  },
+};
+
 const models = [
   {
     path: `${import.meta.env.BASE_URL}mazda_miata_mx-5_na.glb`,
@@ -35,6 +56,9 @@ const scenes = [];
 const cameras = [];
 const renderers = [];
 const controls = [];
+
+// Set total models to load (models + logo in loading.js)
+loadingProgress.total = models.length;
 
 models.forEach((modelData, index) => {
   // Create scene
@@ -100,6 +124,10 @@ models.forEach((modelData, index) => {
         model.position.y = -2;
       }
       scene.add(model);
+
+      // Update loading progress
+      loadingProgress.loaded++;
+      loadingProgress.checkComplete();
     },
     undefined,
     (error) => {

@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { loadingProgress } from "./main.js";
 
 const loadingDiv = document.getElementById("loading");
 const scene = new THREE.Scene();
@@ -31,6 +32,10 @@ scene.add(directionalLight);
 // Load Mazda logo model
 const loader = new GLTFLoader();
 let logo = null;
+
+// Increment total for logo
+loadingProgress.total++;
+
 loader.load(
   `${import.meta.env.BASE_URL}mazda_logo.glb`,
   (gltf) => {
@@ -44,10 +49,17 @@ loader.load(
     const scaledCenter = scaledBox.getCenter(new THREE.Vector3());
     logo.position.sub(scaledCenter);
     scene.add(logo);
+
+    // Update loading progress
+    loadingProgress.loaded++;
+    loadingProgress.checkComplete();
   },
   undefined,
   (error) => {
     console.error("Error loading Mazda logo:", error);
+    // Still increment loaded count on error so loading screen can disappear
+    loadingProgress.loaded++;
+    loadingProgress.checkComplete();
   },
 );
 
@@ -60,8 +72,3 @@ function animate() {
 }
 
 animate();
-
-// Hide the loading screen after 3 seconds
-setTimeout(() => {
-  loadingDiv.style.display = "none";
-}, 3000);
