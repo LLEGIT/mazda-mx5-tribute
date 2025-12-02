@@ -5,27 +5,27 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 
 const models = [
   {
-    path: "/mazda_miata_mx-5_na.glb",
+    path: `${import.meta.env.BASE_URL}mazda_miata_mx-5_na.glb`,
     label: "Mazda Miata MX-5 NA (1990-2005) by © Lexyc16",
     link: "https://en.wikipedia.org/wiki/Mazda_MX-5_(NA)",
   },
   {
-    path: "/1989_mazda_mx-5.glb",
+    path: `${import.meta.env.BASE_URL}1989_mazda_mx-5.glb`,
     label: "Mazda MX-5 NA (1990-2005) by © Outpiston",
     link: "https://en.wikipedia.org/wiki/Mazda_MX-5_(NA)",
   },
   {
-    path: "/2015_mazda_mx-5_speedster.glb",
+    path: `${import.meta.env.BASE_URL}2015_mazda_mx-5_speedster.glb`,
     label: "Mazda MX-5 Speedster (2015-now) by © Outpiston",
     link: "https://en.wikipedia.org/wiki/Mazda_MX-5_(ND)",
   },
   {
-    path: "/2015_mazda_mx-5_spyder.glb",
+    path: `${import.meta.env.BASE_URL}2015_mazda_mx-5_spyder.glb`,
     label: "Mazda MX-5 Spyder (2015-now) by © Outpiston",
     link: "https://en.wikipedia.org/wiki/Mazda_MX-5_(ND)",
   },
   {
-    path: "/mazda_mx-5_nb.glb",
+    path: `${import.meta.env.BASE_URL}mazda_mx-5_nb.glb`,
     label: "Mazda MX-5 NB (1998-2005) by © Nieve5677",
     link: "https://en.wikipedia.org/wiki/Mazda_MX-5_(NB)",
   },

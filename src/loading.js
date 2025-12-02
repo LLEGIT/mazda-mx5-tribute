@@ -32,7 +32,7 @@ scene.add(directionalLight);
 const loader = new GLTFLoader();
 let logo = null;
 loader.load(
-  "/mazda_logo.glb",
+  `${import.meta.env.BASE_URL}mazda_logo.glb`,
   (gltf) => {
     logo = gltf.scene;
     const box = new THREE.Box3().setFromObject(logo);
