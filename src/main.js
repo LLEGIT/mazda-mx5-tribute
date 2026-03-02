@@ -83,12 +83,6 @@ models.forEach((modelData, index) => {
   const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
   camera.position.set(0, 0, 25);
 
-  // Add click event to redirect to Wikipedia
-  container.style.cursor = "pointer";
-  container.addEventListener("click", () => {
-    window.open(modelData.link, "_blank");
-  });
-
   // Create renderer
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
   renderer.setSize(width, height);
