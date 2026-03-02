@@ -78,6 +78,7 @@ models.forEach((modelData, index) => {
 
   // Create camera
   const container = document.getElementById(`canvas-${index}`);
+  container.innerHTML = ""; // Clear any existing content
   const width = container.clientWidth;
   const height = container.clientHeight;
   const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
@@ -98,6 +99,50 @@ models.forEach((modelData, index) => {
   ctrl.target.set(0, 0, 0);
   ctrl.autoRotate = true;
   ctrl.autoRotateSpeed = 2;
+
+  // Detect if mobile
+  const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+  
+  if (isMobile) {
+    // On mobile, implement smart touch handling for both scrolling and dragging
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let isRotating = false;
+    
+    ctrl.enableZoom = false;
+    ctrl.enablePan = false;
+    ctrl.enableRotate = true;
+    
+    renderer.domElement.addEventListener('touchstart', (e) => {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      isRotating = false;
+    }, false);
+    
+    renderer.domElement.addEventListener('touchmove', (e) => {
+      if (!isRotating) {
+        const deltaX = Math.abs(e.touches[0].clientX - touchStartX);
+        const deltaY = Math.abs(e.touches[0].clientY - touchStartY);
+        // If horizontal movement is greater than vertical, enable rotation
+        if (deltaX > deltaY && deltaX > 10) {
+          isRotating = true;
+        } else if (deltaY > 10) {
+          // Vertical movement - allow scroll
+          ctrl.enableRotate = false;
+        }
+      }
+    }, false);
+    
+    renderer.domElement.addEventListener('touchend', () => {
+      ctrl.enableRotate = true;
+      isRotating = false;
+    }, false);
+  } else {
+    // Desktop: Full interaction
+    ctrl.enableZoom = true;
+    ctrl.enablePan = true;
+    ctrl.enableRotate = true;
+  }
 
   // Load model
   const loader = new GLTFLoader();
@@ -133,7 +178,7 @@ models.forEach((modelData, index) => {
   const labelDiv = document.createElement("div");
   labelDiv.textContent = modelData.label;
   labelDiv.className =
-    "absolute bottom-2.5 left-1/2 -translate-x-1/2 text-white text-sm font-bold bg-black/50 px-3 py-2 rounded whitespace-nowrap pointer-events-none";
+    "absolute bottom-2.5 left-1/2 -translate-x-1/2 text-white text-xs md:text-sm font-bold bg-black/50 px-2 md:px-3 py-2 rounded pointer-events-none max-w-[90%]";
   container.style.position = "relative";
   container.appendChild(labelDiv);
 
